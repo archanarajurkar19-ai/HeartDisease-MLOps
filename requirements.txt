@@ -16,3 +16,4 @@ pydantic>=2.11
 xgboost>=3.0
 ucimlrepo>=0.0.7
 fastapi>=0.116
+skops>=0.6
