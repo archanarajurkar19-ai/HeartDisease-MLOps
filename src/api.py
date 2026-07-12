@@ -23,10 +23,18 @@ logger = logging.getLogger(__name__)
 # =====================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 MODEL_PATH = BASE_DIR / "models" / "logistic_regression.pkl"
 
-model = joblib.load(MODEL_PATH)
+model = None
+
+
+def load_model():
+    global model
+
+    if model is None:
+        model = joblib.load(MODEL_PATH)
+
+    return model
 
 
 # =====================================================
@@ -112,6 +120,8 @@ def health():
 def predict(data: HeartData):
 
     input_df = pd.DataFrame([data.model_dump()])
+
+    model = load_model()
 
     prediction = model.predict(input_df)[0]
 
