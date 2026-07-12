@@ -39,6 +39,9 @@ jobs:
       run: |
         python src/train.py
 
+    - name: Check models
+      run: |
+        ls -lah models
 
     - name: Run Unit Tests
       env:

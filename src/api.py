@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 # =====================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-MODEL_PATH = BASE_DIR / "models" / "logistic_regression.pkl"
+MODEL_PATH = BASE_DIR / "models" / "best_model.pkl"
 
 model = None
 

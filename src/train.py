@@ -198,7 +198,7 @@ best_model, model_name = select_best_model(
     rf_pipeline,
 )
 
-joblib.dump(best_model, MODEL_DIR / f"{model_name}.pkl")
+joblib.dump(best_model, MODEL_DIR / "best_model.pkl")
 
 print(f"\nBest Model: {model_name}")
 print("\nModel comparison saved to reports/model_comparison.csv")
