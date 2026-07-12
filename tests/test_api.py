@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from src.api import app
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.append(str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT))
 
 
 client = TestClient(app)

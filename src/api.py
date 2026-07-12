@@ -6,11 +6,18 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-
+import logging
+import time
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi import Request
+from prometheus_fastapi_instrumentator import Instrumentator
 
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s"
+)
 
+logger = logging.getLogger(__name__)
 # =====================================================
 # Load Model
 # =====================================================
@@ -31,6 +38,25 @@ app = FastAPI(
     description="Predict heart disease using a trained ML model",
     version="1.0",
 )
+# Expose Prometheus metrics at /metrics
+Instrumentator().instrument(app).expose(app)
+
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start_time = time.time()
+
+    response = await call_next(request)
+
+    process_time = round(time.time() - start_time, 4)
+
+    logger.info(
+        f"{request.method} {request.url.path} "
+        f"Status={response.status_code} "
+        f"Time={process_time}s"
+    )
+
+    return response
 
 
 # =====================================================
