@@ -21,13 +21,13 @@ from sklearn.metrics import (
 )
 
 
-from src.trainer import (
+from trainer import (
     train_logistic_regression,
     train_random_forest,
     select_best_model,
 )
-from src.evaluate import evaluate_model
-from src.evaluate import save_model_comparison
+from evaluate import evaluate_model
+from evaluate import save_model_comparison
 
 warnings.filterwarnings("ignore")
 # ====================================================
