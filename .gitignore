@@ -32,3 +32,5 @@ reports/*.svg
 # Coverage
 .coverage
 htmlcov/
+
+minikube-darwin-amd64

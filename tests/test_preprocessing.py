@@ -2,13 +2,9 @@
 Unit Tests for Data Preprocessing
 """
 
-import sys
 from pathlib import Path
 
 import pandas as pd
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.append(str(PROJECT_ROOT))
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent

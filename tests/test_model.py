@@ -6,10 +6,8 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-import sys
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.append(str(PROJECT_ROOT))
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 MODEL_PATH = BASE_DIR / "models" / "logistic_regression.pkl"

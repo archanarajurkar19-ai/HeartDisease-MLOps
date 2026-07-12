@@ -39,13 +39,9 @@ jobs:
         pip install -r requirements.txt
 
     - name: Run Unit Tests
-
-      run: |
-
-        pytest tests/ -v
+      env:
+        PYTHONPATH: ${{ github.workspace }}
+      run: pytest -v
 
     - name: Run Training Script
-
-      run: |
-
-        python src/train.py
+      run: python src/train.py
