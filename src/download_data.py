@@ -22,6 +22,3 @@ df["target"] = y
 # Save locally
 output_path = raw_data_dir / "heart_disease.csv"
 df.to_csv(output_path, index=False)
-
-print(f"Dataset saved to: {output_path}")
-print(df.head())
